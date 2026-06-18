@@ -1,0 +1,11 @@
+#Prompt 1 
+Zaprojektuj strukturę aplikacji webowej w architekturze SSR (Python/Flask + Jinja2), która będzie służyć jako edukacyjny konwerter systemów liczbowych (binarny, decymalny, hex). Narzędzie musi działać bez użycia JavaScriptu – cała logika konwersji i walidacji ma odbywać się na backendzie. Użyj frameworka Bulma do stylizacji. Dane przesyłaj metodą GET, aby wyniki można było udostępniać w linku.
+
+#Prompt 2 
+Napisz funkcję kontrolera w Flasku, która odbierze parametry z URL. Zaimplementuj rygorystyczną walidację wejścia: sprawdź, czy znaki odpowiadają wybranej podstawie systemu (np. brak '2' w binarnym) i dodaj zabezpieczenie przed zbyt długimi ciągami znaków, aby uniknąć przeciążenia serwera. W przypadku błędu, zwróć odpowiedni komunikat do szablonu.
+
+#Prompt 3 
+Stwórz szablony Jinja2 (base.html i index.html). Formularz ma zawierać pola select wystylizowane w Bulmie. Zadbaj o UX: po wysłaniu formularza dane wejściowe nie powinny znikać z pól (zachowanie stanu formularza w SSR). Pod wynikiem dodaj sekcję na 'tip dydaktyczny', który generuje się dynamicznie na serwerze w zależności od wybranego systemu docelowego.
+
+#Prompt 4
+Wydziel specyficzne style CSS do osobnego pliku w folderze static. Dodaj reguły poprawiające responsywność na mobile oraz estetykę kart (box) z frameworka Bulma. Przygotuj profesjonalny plik README.md z instrukcją uruchomienia serwera bezpośrednio z terminala.

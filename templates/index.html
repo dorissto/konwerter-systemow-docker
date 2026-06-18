@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="columns is-centered">
+    <div class="column is-half">
+        <div class="box">
+            <h1 class="title has-text-centered">Konwerter Systemów</h1>
+            
+            <form action="/" method="GET">
+                <div class="field">
+                    <label class="label">Wprowadź liczbę</label>
+                    <div class="control">
+                        <input class="input" type="text" name="number" placeholder="np. 1010 lub FF" value="{{ old_val }}">
+                    </div>
+                </div>
+
+                <div class="columns">
+                    <div class="column">
+                        <label class="label">Z systemu:</label>
+                        <div class="select is-fullwidth">
+                            <select name="from_base">
+                                <option value="2" {% if old_from == 2 %}selected{% endif %}>Binarny (2)</option>
+                                <option value="10" {% if old_from == 10 or not old_from %}selected{% endif %}>Dziesiętny (10)</option>
+                                <option value="16" {% if old_from == 16 %}selected{% endif %}>Heksadecymalny (16)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <label class="label">Na system:</label>
+                        <div class="select is-fullwidth">
+                            <select name="to_base">
+                                <option value="2" {% if old_to == 2 %}selected{% endif %}>Binarny (2)</option>
+                                <option value="10" {% if old_to == 10 %}selected{% endif %}>Dziesiętny (10)</option>
+                                <option value="16" {% if old_to == 16 or not old_to %}selected{% endif %}>Heksadecymalny (16)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="button is-link is-fullwidth">Przelicz</button>
+            </form>
+
+            <hr>
+
+            {% if error %}
+            <div class="notification is-danger">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            {% if result %}
+            <div class="notification is-success">
+                <p class="is-size-4">Wynik: <strong>{{ result }}</strong></p>
+                {% if tip %}
+                <p class="is-size-7 mt-2">💡 <em>{{ tip }}</em></p>
+                {% endif %}
+            </div>
+            <div class="has-text-centered">
+                <a href="/" class="button is-small is-light">Wyczyść i zacznij od nowa</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

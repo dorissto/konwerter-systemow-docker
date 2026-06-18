@@ -1,0 +1,32 @@
+/* Dodatkowe style uzupełniające framework Bulma */
+
+body {
+    background-color: #f5f5f5; /* Delikatne tło dla lepszego kontrastu z boxem */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.box {
+    border-top: 5px solid #3273dc; /* Akcent kolorystyczny na górze formularza */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.title {
+    color: #363636;
+    margin-bottom: 2rem !important;
+}
+
+/* Stylizacja dla "tipa" dydaktycznego */
+.notification.is-success p em {
+    display: block;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 0.5rem;
+}
+
+/* Responsywność dla urządzeń mobilnych */
+@media screen and (max-width: 768px) {
+    .section {
+        padding: 1.5rem 1rem;
+    }
+}
